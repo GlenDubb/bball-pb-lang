@@ -39,7 +39,7 @@ s6	o5	pass	K11	[o3]	10	Kick to 3
 s6	o5	cut:ccw:3	K11	[F20]	90	Curl ball side of defender
 s6	b1	passed_to	K11	[o3]	30	Ball
 s6	o4	wait	F10	[]	10	Wait for the kick
-s6	o4	cut	F10	[K19]	90	Cut to ball side elbow
+s6	o4	cut:ccw:1	F10	[K19]	90	Cut to ball side elbow
 
 # Phase 7: 3 reads both entries
 s7	o3	pass:read	J27	[o4,o5]	100	Look high and low
