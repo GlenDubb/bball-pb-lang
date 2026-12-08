@@ -22,6 +22,7 @@ class Segment:
     t0: float
     t1: float
     path: list  # pixel points the player follows
+    catch_t: float = None  # for a pass: when the ball reaches the receiver
 
     @property
     def end(self):
@@ -103,14 +104,16 @@ class PhasePlan:
         return BallState(holder=holder, at=None if holder else pos)
 
     def target_positions(self, seg, court):
-        """Pixel positions for an action's targets; player targets resolve to
-        where that player is when the action finishes."""
+        """Pixel positions for an action's targets. Player targets resolve to
+        where that player is when the action finishes, or for a pass, where
+        they catch the ball."""
+        when = seg.catch_t if seg.catch_t is not None else seg.t1
         positions = []
         for target in seg.action['targets']:
             if is_grid(target):
                 positions.append(court.pos(target))
             elif target in self.start:
-                positions.append(self.player_pos(target, seg.t1))
+                positions.append(self.player_pos(target, when))
         return [p for p in positions if p is not None]
 
 
@@ -180,8 +183,12 @@ class Timeline:
         return segments
 
     def _ball_events(self, plan, ball, actions):
-        """Turn ball rows into timed events. A pass or shot is timed to the
-        holder's matching pass/shoot action when there is one."""
+        """Turn ball rows into timed events.
+
+        A pass or shot leaves when the holder's matching pass/shoot row starts
+        and arrives when the ball row's own duration ends, so a 100% ball row
+        is a lead pass that meets the receiver where they finish the phase.
+        """
         events = []
         holder = plan.ball_start[ball].holder
         for action, t0, t1 in _place(actions):
@@ -196,14 +203,16 @@ class Timeline:
                 continue
 
             want = 'pass' if kind == 'passed_to' else 'shoot'
+            thrown_by = None
             for seg in plan.segments.get(holder, []):
-                base = seg.action['action'].split(':')[0]
-                if base == want and seg.action['action'] != 'pass:fake' and \
-                        (want == 'shoot' or target in seg.action['targets']):
-                    t0, t1 = seg.t0, seg.t1
+                if seg.action['action'] == want and (want == 'shoot' or target in seg.action['targets']):
+                    thrown_by = seg
+                    t0, t1 = seg.t0, max(seg.t1, t1)
                     break
             t1 = min(1.0, max(t1, t0 + config.MIN_BALL_FLIGHT))
             t0 = min(t0, t1 - config.MIN_BALL_FLIGHT)
+            if thrown_by:
+                thrown_by.catch_t = t1
             origin = self.court.pos(action['start_grid'])
 
             if kind == 'passed_to':

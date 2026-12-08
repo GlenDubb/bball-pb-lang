@@ -61,7 +61,7 @@ Players stay where they finished between phases, and appear from the start of th
 | `screen:slip` / `screen:ghost` / `screen:pop` | `[screen_grid,end_grid]` | screen variants (dashed exit / dashed approach / exit curving away from the hoop) |
 | `pass` | `[player]` | dashed arrow |
 | `pass:fake` | `[player]` | short dashed line ending in an X |
-| `pass:read` | `[player,…]` | a look: the ball handler reads one or more passing options without passing yet. Faint dashed line to each option |
+| `pass:read` | `[player,…]` | a look: the ball handler reads one or more passing options without passing yet. Shaded field-of-vision triangle covering the options |
 | `shoot`, `wait` | `[]` | arc with starburst / hourglass |
 
 ### Ball actions
@@ -69,10 +69,20 @@ Players stay where they finished between phases, and appear from the start of th
 | Action | Target | Meaning |
 |---|---|---|
 | `with_player` | `[player]` | the ball is held by that player |
-| `passed_to` | `[player]` | the ball travels to that player, timed with the holder's matching `pass` row |
-| `shot` | `[grid]` | the ball travels to the grid spot, timed with the holder's `shoot` row |
+| `passed_to` | `[player]` | the ball leaves when the holder's `pass` row starts and reaches the player when this row's duration ends |
+| `shot` | `[grid]` | the ball leaves when the holder's `shoot` row starts and lands when this row's duration ends |
 
 The ball stays with its holder across phases.
+
+Because the passer's row sets when the ball leaves and the ball row sets when it lands, a short
+pass row lets the passer throw and move straight away, while a 100% ball row makes it a lead pass
+that meets the receiver at the spot they reach at the end of the phase:
+
+```
+s2  o1  pass       P11  [o2]   10   Lead pass to the wing
+s2  o1  cut        P11  [P15]  90   Relocate straight away
+s2  b1  passed_to  P11  [o2]   100  Arrives with 2
+```
 
 ## Development
 

@@ -4,6 +4,7 @@ import math
 from itertools import pairwise
 
 import cv2 as cv
+import numpy as np
 
 from . import config
 from .court import bgr
@@ -84,6 +85,27 @@ def wavy(img, points, color, thickness=THICKNESS, wave_height=8, num_waves=5):
     polyline(img, out, color, thickness)
 
 
+def vision_cone(img, eye, targets, color, alpha=0.25):
+    """Shaded field-of-vision triangle from `eye` wide enough to take in every target."""
+    angles = [math.atan2(t[1] - eye[1], t[0] - eye[0]) for t in targets]
+    # Measure the spread around the first target so angles don't wrap at +/-pi
+    rel = [math.remainder(a - angles[0], math.tau) for a in angles]
+    margins = [math.atan2(PLAYER_RADIUS * 1.5, max(math.dist(eye, t), 1)) for t in targets]
+    lo = min(r - m for r, m in zip(rel, margins, strict=True))
+    hi = max(r + m for r, m in zip(rel, margins, strict=True))
+    mid, half = angles[0] + (lo + hi) / 2, (hi - lo) / 2
+    # Push the far edge out until every target sits inside the triangle
+    reach = max(math.dist(eye, t) * math.cos(math.remainder(a - mid, math.tau))
+                for t, a in zip(targets, angles, strict=True)) + PLAYER_RADIUS * 1.5
+    side = reach / math.cos(half)
+    tri = [as_int(eye)] + [as_int((eye[0] + side * math.cos(mid + s * half), eye[1] + side * math.sin(mid + s * half)))
+                           for s in (-1, 1)]
+    overlay = img.copy()
+    cv.fillPoly(overlay, [np.array(tri, np.int32)], color, cv.LINE_AA)
+    cv.addWeighted(overlay, alpha, img, 1 - alpha, 0, dst=img)
+    cv.polylines(img, [np.array(tri, np.int32)], True, color, max(1, THICKNESS // 3), cv.LINE_AA)
+
+
 def t_bar(img, pos, angle, color, length=30, thickness=THICKNESS):
     perp = angle + math.pi / 2
     dx, dy = length / 2 * math.cos(perp), length / 2 * math.sin(perp)
@@ -157,11 +179,8 @@ def draw_action(img, action, start, targets, basket):
         fake_end = lerp(start, targets[0], 0.6)
         dashed(img, start, fake_end, color)
         x_mark(img, fake_end, color)
-    elif action == 'pass:read':
-        faint = tuple(int(c * 0.7) for c in color)
-        for t in targets:
-            dashed(img, start, t, faint, dash=5, gap=10)
-            cv.circle(img, as_int(t), 8, faint, THICKNESS, cv.LINE_AA)
+    elif action == 'pass:read' and targets:
+        vision_cone(img, start, targets, color)
     elif action == 'shoot':
         top = (start[0], start[1] - 40)
         polyline(img, bezier(start, top, (start[0] + 20, start[1] - 20)), color)

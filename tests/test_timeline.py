@@ -106,15 +106,37 @@ def test_ball_pass_follows_passer_timing(court):
                ('s1', 'b1', 'with_player', 'X11', '[o1]', '100'),
                ('s2', 'o1', 'pass', 'X11', '[o2]', '20'),
                ('s2', 'o1', 'cut', 'X11', '[P19]', '80'),
-               ('s2', 'b1', 'passed_to', 'X11', '[o2]', '100'))
+               ('s2', 'b1', 'passed_to', 'X11', '[o2]', '25'))
     s1, s2 = tl.phases
     assert s1.ball_at('b1', 0.5)[1] == 'o1'
     # Still held by o1 at the start of s2, so the pass leaves from o1's hand
     assert close(s2.ball_at('b1', 0.0)[0], s2.hand_pos('o1', 0.0))
     pos, holder = s2.ball_at('b1', 0.1)
-    assert holder is None and pos is not None   # in flight during the 20% pass
-    assert s2.ball_at('b1', 0.25)[1] == 'o2'    # caught when the pass ends
+    assert holder is None and pos is not None   # in flight
+    assert s2.ball_at('b1', 0.24)[1] is None    # still travelling after the 20% pass row
+    assert s2.ball_at('b1', 0.25)[1] == 'o2'    # lands when the 25% ball row ends
     assert s2.ball_at('b1', 1.0)[1] == 'o2'
+
+
+def test_lead_pass_meets_receiver_at_their_spot(court):
+    tl = build(court,
+               ('s1', 'o1', 'pass', 'P11', '[o2]', '10'),
+               ('s1', 'o1', 'cut', 'P11', '[P15]', '90'),
+               ('s1', 'o2', 'cut', 'D2', '[J3]', '100'),
+               ('s1', 'b1', 'with_player', 'P11', '[o1]', '0'),
+               ('s1', 'b1', 'passed_to', 'P11', '[o2]', '100'))
+    plan = tl.phases[0]
+    # The passer is already moving while the ball is in the air
+    assert not close(plan.player_pos('o1', 0.5), court.pos('P11'))
+    assert plan.ball_at('b1', 0.95)[1] is None
+    assert plan.ball_at('b1', 1.0)[1] == 'o2'
+    # The ball flies in a straight line to where 2 catches it
+    pos, _ = plan.ball_at('b1', 0.5)
+    start, end = plan.hand_pos('o1', 0.0), plan.hand_pos('o2', 1.0)
+    assert close(pos, ((start[0] + end[0]) / 2, (start[1] + end[1]) / 2))
+    # The drawn pass arrow points at the catch spot
+    seg = plan.segments['o1'][0]
+    assert close(plan.target_positions(seg, court)[0], court.pos('J3'))
 
 
 def test_ball_shot_lands_at_target(court):
