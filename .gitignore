@@ -2,12 +2,12 @@
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
 
 # Generated output
+output/
 frames/
 *.gif
 *.mp4
-*.avi
-court.png
-court2.png
-phase_*.png

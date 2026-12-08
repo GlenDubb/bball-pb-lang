@@ -16,7 +16,7 @@ GRID_LABEL_FONT_SIZE = 0.4
 
 # Player icon settings
 OFFENSIVE_PLAYER_COLOR = (102, 178, 255)  # Blue
-DEFENSIVE_PLAYER_COLOR = (60, 60, 60)    # 
+DEFENSIVE_PLAYER_COLOR = (60, 60, 60)    # Dark gray
 PLAYER_ICON_SIZE = 30  # Diameter in pixels
 PLAYER_LABEL_COLOR = (0, 0, 0)    # Black
 PLAYER_LABEL_FONT_SIZE = 2
@@ -45,3 +45,10 @@ PLAY_LABEL_BACKGROUND = (255, 255, 255, 128)  # Semi-transparent white
 
 # Animation settings
 PHASE_PAUSE_FRAMES = 5  # Number of frames to pause at the beginning of each phase
+
+# Animation timing
+FRAME_DURATION_MS = 200  # Time each animation frame is shown (GIF) / 1000 / fps for MP4
+FRAMES_PER_PHASE = 20    # Default number of frames rendered per phase
+
+# Ball flight
+MIN_BALL_FLIGHT = 0.15   # Minimum fraction of a phase a pass or shot takes to travel

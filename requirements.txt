@@ -2,3 +2,7 @@ numpy
 opencv-python
 Pillow
 loguru
+
+# Development
+pytest
+ruff

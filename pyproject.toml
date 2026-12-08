@@ -1,0 +1,24 @@
+[project]
+name = "bball-pb-lang"
+version = "0.2.0"
+description = "A language for basketball plays, and an animator for it"
+requires-python = ">=3.10"
+dependencies = ["numpy", "opencv-python", "Pillow", "loguru"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+bball-pb-lang = "bballpb.cli:main"
+
+[tool.setuptools]
+packages = ["bballpb"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
