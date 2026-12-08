@@ -27,7 +27,6 @@ ACTION_LINE_COLORS = {
     'screen': (0, 153, 0),     # Dark Green
     'dribble': (0,0, 153),    # Dark Blue
     'pass': (153, 153, 0),     # Yellow
-    'look': (110, 110, 110),   # Gray
     'default': (255, 255, 255)  # White (default)
 }
 ACTION_LINE_THICKNESS = 6

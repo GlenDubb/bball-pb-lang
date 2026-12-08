@@ -29,7 +29,7 @@ s3	b1	passed_to	J3	[o5]	100	Ball
 # Phase 4: High-low look, 4 dives underneath
 s4	o4	cut:cw:1	F10	[C15]	50	Dive under the rim
 s4	o4	cut:cw:1	C15	[E19]	50	Come out ball side
-s4	o5	look	K11	[o4]	100	Look high-low
+s4	o5	pass:read	K11	[o4]	100	Look high-low
 
 # Phase 5: Swing to 3, 5 dives, 4 curls, 1 and 2 relocate
 s5	o5	pass	K11	[o3]	30	Swing to 3

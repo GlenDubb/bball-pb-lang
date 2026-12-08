@@ -61,8 +61,7 @@ Players stay where they finished between phases, and appear from the start of th
 | `screen:slip` / `screen:ghost` / `screen:pop` | `[screen_grid,end_grid]` | screen variants (dashed exit / dashed approach / exit curving away from the hoop) |
 | `pass` | `[player]` | dashed arrow |
 | `pass:fake` | `[player]` | short dashed line ending in an X |
-| `pass:read` | `[player,player,…]` | faint dashed lines to each option |
-| `look` | `[player,…]` | dotted sight line and a ring around each player looked at (no pass) |
+| `pass:read` | `[player,…]` | a look: the ball handler reads one or more passing options without passing yet. Faint dashed line to each option |
 | `shoot`, `wait` | `[]` | arc with starburst / hourglass |
 
 ### Ball actions

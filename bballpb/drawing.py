@@ -157,11 +157,6 @@ def draw_action(img, action, start, targets, basket):
         fake_end = lerp(start, targets[0], 0.6)
         dashed(img, start, fake_end, color)
         x_mark(img, fake_end, color)
-    elif action == 'look':
-        # Eyes up: faint dotted sight line, ring around each player looked at
-        for t in targets:
-            dashed(img, start, t, color, thickness=THICKNESS // 2, dash=4, gap=10)
-            cv.circle(img, as_int(t), PLAYER_RADIUS + 10, color, THICKNESS // 2, cv.LINE_AA)
     elif action == 'pass:read':
         faint = tuple(int(c * 0.7) for c in color)
         for t in targets:
