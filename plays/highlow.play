@@ -31,15 +31,20 @@ s3	b1	passed_to	J3	[o5]	100	Arrives with 5
 s4	o4	cut	F10	[G15]	60	Seal middle of the key
 s4	o5	pass:read	K11	[o4]	100	Look high-low
 
-# Phase 5: No entry, 4 rolls back out to the block
-s5	o4	cut	G15	[F10]	100	Roll back to block
+# Phase 5: Kick to 3, 5 curls ball side, 4 ducks out to the block then cuts to the ball side elbow
+s5	o5	pass	K11	[o3]	10	Kick to 3
+s5	o5	cut:ccw:3	K11	[F20]	90	Curl ball side of defender
+s5	b1	passed_to	K11	[o3]	30	Ball
+s5	o4	cut	G15	[F10]	35	Duck out to block
+s5	o4	cut:ccw:1	F10	[K19]	65	Cut to ball side elbow
 
-# Phase 6: Kick to 3, 5 curls ball side of their defender, 4 cuts to the ball side elbow
-s6	o5	pass	K11	[o3]	10	Kick to 3
-s6	o5	cut:ccw:3	K11	[F20]	90	Curl ball side of defender
-s6	b1	passed_to	K11	[o3]	30	Ball
-s6	o4	wait	F10	[]	10	Wait for the kick
-s6	o4	cut:ccw:1	F10	[K19]	90	Cut to ball side elbow
+# Phase 6: 3 reads both entries, hits 5 on the block
+s6	o3	pass:read	J27	[o4,o5]	40	Look high and low
+s6	o3	pass	J27	[o5]	10	Post entry
+s6	b1	passed_to	J27	[o5]	60	Ball
 
-# Phase 7: 3 reads both entries
-s7	o3	pass:read	J27	[o4,o5]	100	Look high and low
+# Phase 7: 4 dives to the middle, 5 hits 4 as they arrive
+s7	o4	cut	K19	[G15]	100	Dive to the middle
+s7	o5	wait	F20	[]	50	Wait for 4 to flash
+s7	o5	pass	F20	[o4]	10	High-low pass
+s7	b1	passed_to	F20	[o4]	100	Arrives with 4
