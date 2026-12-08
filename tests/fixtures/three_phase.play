@@ -1,0 +1,10 @@
+# Fixture for render tests: every phase has movement
+s1	o1	dribble	X11	[P11]	100	Bring it up
+s1	o2	cut	X2	[D2]	100	Corner
+s1	b1	with_player	X11	[o1]	100	Ball
+s2	o2	cut	D2	[J3]	100	Lead
+s2	o1	wait	P11	[]	70	Wait
+s2	o1	pass	P11	[o2]	30	Pass
+s2	b1	passed_to	P11	[o2]	100	Ball
+s3	o1	cut	P11	[P19]	100	Relocate
+s3	o2	dribble	J3	[F10]	100	Drive

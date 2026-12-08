@@ -62,6 +62,7 @@ Players stay where they finished between phases, and appear from the start of th
 | `pass` | `[player]` | dashed arrow |
 | `pass:fake` | `[player]` | short dashed line ending in an X |
 | `pass:read` | `[player,player,…]` | faint dashed lines to each option |
+| `look` | `[player,…]` | dotted sight line and a ring around each player looked at (no pass) |
 | `shoot`, `wait` | `[]` | arc with starburst / hourglass |
 
 ### Ball actions

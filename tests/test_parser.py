@@ -64,6 +64,7 @@ def test_actions_keep_file_order():
     (('s1', 'o1', 'pass', 'X11', '[K14]', '100'), 'one player label target'),
     (('s1', 'o1', 'pass:read', 'X11', '[o2]', '100'), 'at least two player'),
     (('s1', 'o1', 'wait', 'X11', '[K14]', '100'), 'empty target'),
+    (('s1', 'o1', 'look', 'X11', '[]', '100'), 'one or more player'),
     (('s1', 'b1', 'passed_to', 'X11', '[K14]', '100'), 'one player label target'),
     (('s1', 'b1', 'shot', 'X11', '[o1]', '100'), 'one grid code target'),
     (('s1', 'o1', 'cut', 'X11', '[P11]', 'lots'), 'Must be an integer'),

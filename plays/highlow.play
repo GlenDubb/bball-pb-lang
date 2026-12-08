@@ -1,29 +1,44 @@
-# This is a test playbook file for the basketball playbook visualization system
-# Each line represents a single action by one player during one phase of the play
+# High-low: transition into a wing entry, high post flash, dive and swing
 # Columns are: phase, player, action, start_grid, target, duration%, comment
-# Basketball entities (b1, b2, etc.) have their own actions: with_player, passed_to, shot
+# Grid: rows A (baseline) to Y (half court), columns 0 (left) to 30 (right)
+# Elbows are K11 / K19, blocks F10 / F20, wings J3 / J27
 
-# Phase 1: Initial setup and movement
+# Phase 1: Transition fill
 s1	o2	cut	X2	[D2]	100	Hit corner
 s1	o3	cut	X28	[D28]	100	Hit corner
 s1	o5	cut	X15	[F15]	100	Rim run
 s1	o1	dribble	X11	[P11]	100	Dribble to seam
-s1	o4	cut	X19	[P19]	100	Fill Trailer
+s1	o4	cut	X19	[P19]	100	Fill trailer
 s1	b1	with_player	X11	[o1]	100	Ball
-# Phase 2: Movement and action
-s2	o2	cut	D2	[J3]	100	Lead
-s2	o3	cut	D28	[J27]	100	Lead
-s2	o5	cut	F15	[F20]	100	Clear out
-s2	o4	cut:cw:3	P19	[F10]	100	Dive to block
-s2	o1	pass	P11	[o2]	20	Pass to wing
-s2	b1	passed_to	P11	[o2]	100	Ball
-s2	o1	cut	P11	[P19]	80	Relocate
-# Phase 3: High Post pass
-s3	o5	cut	F20	[K10]	100	Flash high
-s3	o2	pass	J3	[o5]	20	Pass high
-s3	b1	passed_to	J3	[o5]	100	Ball
-s3	o2	cut	J3	[D2]	80	Pass high
-s3	o4	cut	F10	[F15]	100	Seal
-s3	o1	wait	P19	[]	100	Catch and shoot
-s3	o3	cut	J27	[G28]	100	Catch and shoot
 
+# Phase 2: Wings lead up, 4 dives, 1 hits 2 as they arrive on the wing
+s2	o2	cut	D2	[J3]	100	Lead to wing
+s2	o3	cut	D28	[J27]	100	Lead to wing
+s2	o5	cut	F15	[F20]	100	Clear to weak block
+s2	o4	cut:cw:3	P19	[F10]	100	Dive to ball side block
+s2	o1	wait	P11	[]	70	Wait for 2 to arrive
+s2	o1	pass	P11	[o2]	30	Pass to wing
+s2	b1	passed_to	P11	[o2]	100	Ball
+
+# Phase 3: 5 flashes to the ball side elbow, 2 hits 5 as they arrive
+s3	o5	cut	F20	[K11]	100	Flash high
+s3	o2	wait	J3	[]	70	Wait for 5 to arrive
+s3	o2	pass	J3	[o5]	30	Pass high
+s3	b1	passed_to	J3	[o5]	100	Ball
+
+# Phase 4: High-low look, 4 dives underneath
+s4	o4	cut:cw:1	F10	[C15]	50	Dive under the rim
+s4	o4	cut:cw:1	C15	[E19]	50	Come out ball side
+s4	o5	look	K11	[o4]	100	Look high-low
+
+# Phase 5: Swing to 3, 5 dives, 4 curls, 1 and 2 relocate
+s5	o5	pass	K11	[o3]	30	Swing to 3
+s5	o5	cut	K11	[F20]	70	Dive to ball side block
+s5	b1	passed_to	K11	[o3]	100	Ball
+s5	o4	wait	E19	[]	30	Hold
+s5	o4	cut:ccw:1	E19	[K19]	70	Curl to ball side elbow
+s5	o1	cut	P11	[P15]	100	Relocate to top
+s5	o2	cut	J3	[D2]	100	Relocate to corner
+
+# Phase 6: 3 reads the high-low entries
+s6	o3	pass:read	J27	[o4,o5]	100	Look at both entries

@@ -6,22 +6,22 @@ from PIL import Image
 from bballpb.cli import main
 from bballpb.court import IMAGE_H, IMAGE_W
 
-PLAYS = Path(__file__).parent.parent / 'plays'
+FIXTURE = Path(__file__).parent / 'fixtures' / 'three_phase.play'
 
 
 def test_static_pngs(tmp_path):
-    assert main([str(PLAYS / 'highlow.play'), '-o', str(tmp_path)]) == 0
+    assert main([str(FIXTURE), '-o', str(tmp_path)]) == 0
     pngs = sorted(p.name for p in tmp_path.glob('*.png'))
-    assert pngs == ['highlow_s1.png', 'highlow_s2.png', 'highlow_s3.png']
-    assert cv.imread(str(tmp_path / 'highlow_s1.png')).shape == (IMAGE_H, IMAGE_W, 3)
+    assert pngs == ['three_phase_s1.png', 'three_phase_s2.png', 'three_phase_s3.png']
+    assert cv.imread(str(tmp_path / 'three_phase_s1.png')).shape == (IMAGE_H, IMAGE_W, 3)
 
 
 def test_gif_and_mp4_cover_all_phases(tmp_path):
-    assert main([str(PLAYS / 'highlow.play'), '-o', str(tmp_path), '-g', '-v', '-f', '4', '--scale', '0.25']) == 0
-    gif = Image.open(tmp_path / 'highlow.gif')
+    assert main([str(FIXTURE), '-o', str(tmp_path), '-g', '-v', '-f', '4', '--scale', '0.25']) == 0
+    gif = Image.open(tmp_path / 'three_phase.gif')
     # PIL folds the held final frame into the last one, extending its duration
     assert gif.n_frames == 3 * 4
-    video = cv.VideoCapture(str(tmp_path / 'highlow.mp4'))
+    video = cv.VideoCapture(str(tmp_path / 'three_phase.mp4'))
     frames = int(video.get(cv.CAP_PROP_FRAME_COUNT))
     video.release()
     assert frames > 3 * 4

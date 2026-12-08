@@ -37,10 +37,11 @@ class PlaybookParser:
     TWO_GRID_ACTIONS = ['vcut', 'screen', 'screen:slip', 'screen:ghost', 'screen:pop']
     PLAYER_TARGET_ACTIONS = ['pass', 'pass:fake']
     MULTI_PLAYER_TARGET_ACTIONS = ['pass:read']
+    LOOK_ACTIONS = ['look']
     EMPTY_TARGET_ACTIONS = ['shoot', 'wait']
 
     VALID_ACTIONS = (SINGLE_GRID_ACTIONS + TWO_GRID_ACTIONS + PLAYER_TARGET_ACTIONS
-                     + MULTI_PLAYER_TARGET_ACTIONS + EMPTY_TARGET_ACTIONS)
+                     + MULTI_PLAYER_TARGET_ACTIONS + LOOK_ACTIONS + EMPTY_TARGET_ACTIONS)
 
     BASKETBALL_PLAYER_TARGET_ACTIONS = ['with_player', 'passed_to']
     BASKETBALL_GRID_TARGET_ACTIONS = ['shot']
@@ -158,6 +159,9 @@ class PlaybookParser:
         elif action in self.MULTI_PLAYER_TARGET_ACTIONS:
             if len(targets) < 2 or not all(is_player(t) for t in targets):
                 return f"Action '{action}' requires at least two player label targets."
+        elif action in self.LOOK_ACTIONS:
+            if not targets or not all(is_player(t) for t in targets):
+                return f"Action '{action}' requires one or more player label targets."
         elif action in self.EMPTY_TARGET_ACTIONS:
             if targets:
                 return f"Action '{action}' must have empty target []."
