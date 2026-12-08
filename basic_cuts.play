@@ -1,0 +1,12 @@
+# This is a test playbook file for the basketball playbook visualization system
+# Each line represents a single action by one player during one phase of the play
+# Columns are: phase, player, action, start_grid, target, duration%, comment
+# Basketball entities (b1, b2, etc.) have their own actions: with_player, passed_to, shot
+
+# Phase 1: Initial setup and movement
+s1	o2	cut	X2	[D2]	100	Cut left side
+s1	o3	cut	X28	[D28]	100	High pick and pop
+s1	o5	cut	X15	[E15]	100	Flair cut off screen
+s1	o1	dribble	X11	[P11]	100	Pass to wing shooter
+s1	o4	cut	X19	[P19]	100	Quick jumper
+s1	b1	with_player	X11	[o1]	100	Ball starts with o1

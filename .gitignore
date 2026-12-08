@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Generated output
+frames/
+*.gif
+*.mp4
+*.avi
+court.png
+court2.png
+phase_*.png

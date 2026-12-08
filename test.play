@@ -1,0 +1,21 @@
+# This is a test playbook file for the basketball playbook visualization system
+# Each line represents a single action by one player during one phase of the play
+# Columns are: phase, player, action, start_grid, target, duration%, comment
+
+# Phase 1: Initial setup and movement
+s1	o1	dribble:cw:2	M10	[M14]	40	Point guard advances to top
+s1	o3	screen	K14	[K14,L16]	40	High pick and pop
+s1	o2	cut:ccw:3	L12	[N14]	40	Flair cut off screen
+s1	o1	pass	M14	[o2]	20	Pass to wing shooter
+s1	o2	shoot	N14	[]	0	Quick jumper
+s1	d2	wait	P18	[]	60	Defender holds position
+
+# Phase 2: Secondary movement
+s2	o4	vcut	P18	[P20,N14]	60	Sharp v-cut to elbow
+s2	o5	cut:cw:1	Q12	[M12]	60	Dive to dunker spot
+s2	d1	wait	M15	[]	100	Ball watching
+
+# Phase 3: Final options
+s3	o1	pass:read	M14	[o4,o5]	15	Read two options
+s3	o3	screen:ghost	L16	[L16,P18]	35	Ghost into pop
+s3	o2	dribble:ccw:1	N14	[R18]	35	Escape dribble
